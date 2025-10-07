@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaccination Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #74ebd5, #ACB6E5); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+  
+  .card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.05);
+    transform: rotate(45deg);
+  }
+
+  h1 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+  }
+
+  .info {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    padding: 12px 15px;
+    background: #f4f6f7;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    transition: background 0.3s;
+  }
+  .info:hover { background: #e0e7ee; }
+
+  .info span { font-weight: 600; color: #3498db; }
+
+  .label { color: #555; font-size: 0.95rem; }
+
+  @media(max-width:420px){
+    .card { width: 90%; padding: 30px 20px; }
+    h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Vaccination Schedule</h1>
+  <div class="info"><div class="label">Name</div><span id="uName">-</span></div>
+  <div class="info"><div class="label">Category</div><span id="category">-</span></div>
+  <div class="info"><div class="label">Vaccine</div><span id="vaccine">-</span></div>
+  <div class="info"><div class="label">Hospital</div><span id="hospitalName">-</span></div>
+  <div class="info"><div class="label">Scheduled Time</div><span id="scheduleTime">-</span></div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const userName = params.get("user");
+
+if (!userName) {
+  document.querySelector(".card").innerHTML = "<h2>No user found</h2>";
+} else {
+  fetch(`/api/getUser/${encodeURIComponent(userName)}`)
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "error") {
+        document.querySelector(".card").innerHTML = `<h2>${data.message}</h2>`;
+        return;
+      }
+
+      document.getElementById("uName").textContent = data.fullName || "-";
+      document.getElementById("category").textContent = data.category || "-";
+      document.getElementById("vaccine").textContent = data.vaccine || "-";
+      document.getElementById("hospitalName").textContent = data.suggestedHospital || "Not Assigned Yet";
+      document.getElementById("scheduleTime").textContent = data.scheduledTime || "-";
+    })
+    .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>

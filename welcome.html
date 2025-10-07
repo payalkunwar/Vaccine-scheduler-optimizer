@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaccine Scheduler - Welcome</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f8ff;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 500px;
+    position: relative;
+  }
+  h1 { color: #2c3e50; margin-bottom: 20px; }
+  p { color: #34495e; margin-bottom: 30px; font-size: 16px; }
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .allow-btn { background: #3498db; color: white; }
+  .allow-btn:hover { background: #2980b9; }
+  .deny-btn { background: #e74c3c; color: white; }
+  .deny-btn:hover { background: #c0392b; }
+
+  /* Modal styles */
+  .modal-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .modal {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+  }
+  .modal button { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Welcome to Vaccine Scheduler</h1>
+  <p>We will detect your location to suggest nearby hospitals and vaccination slots.</p>
+  <a href="index.html">
+  <button id="bookBtn" class="allow-btn">Book Slots</button>
+  </a>
+</div>
+
+<!-- Location modal -->
+<!-- <div class="modal-bg" id="locationModal">
+  <div class="modal">
+    <h2>Enable Location?</h2>
+    <p>Allowing location will help us suggest the nearest hospitals and vaccination slots.</p>
+    <button id="allowLocation" class="allow-btn">Enable Location</button>
+    <button id="denyLocation" class="deny-btn">Don't Allow</button> -->
+  </div>
+</div> 
+
+<!-- Deny warning modal -->
+<div class="modal-bg" id="denyWarning">
+  <div class="modal">
+    <h2>Notice</h2>
+    <p>By not allowing location access, you may not get the best suggestions for nearby hospitals and slots.</p>
+    <button id="closeWarning" class="allow-btn">Understood</button>
+  </div>
+</div>
+
+<script>
+// const locationModal = document.getElementById('locationModal');
+// const denyWarning = document.getElementById('denyWarning');
+// const allowLocationBtn = document.getElementById('allowLocation');
+// const denyLocationBtn = document.getElementById('denyLocation');
+// const closeWarningBtn = document.getElementById('closeWarning');
+const bookBtn = document.getElementById('bookBtn');
+
+// Show the location modal as soon as the page loads
+window.onload = () => {
+  locationModal.style.display = 'flex';
+};
+
+// Handle allow button
+allowLocationBtn.addEventListener('click', () => {
+  locationModal.style.display = 'none';
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      () => { console.log("Location access granted"); },
+      () => { console.log("Location access denied"); }
+    );
+  }
+});
+
+// Handle deny button
+denyLocationBtn.addEventListener('click', () => {
+  locationModal.style.display = 'none';
+  denyWarning.style.display = 'flex';
+});
+
+// Close the warning modal
+closeWarningBtn.addEventListener('click', () => {
+  denyWarning.style.display = 'none';
+});
+
+// Book slots button (redirect)
+bookBtn.addEventListener('click', () => {
+  window.location.href = 'index.html'; // replace with your booking page
+});
+
+</script>
+
+</body>
+</html>
